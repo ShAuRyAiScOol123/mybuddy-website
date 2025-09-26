@@ -9,29 +9,38 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f7f9fc; /* Original calming background */
+            background-color: #f7f9fc;
             color: #1e293b;
             transition: background-color 0.3s ease;
         }
         .container {
-            max-width: 900px; /* Original container size */
+            max-width: 900px;
         }
-        /* REVERTED CARD STYLES */
         .card {
             background-color: #ffffff;
-            border-radius: 1.5rem; /* Simpler rounding */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 15px rgba(0, 0, 0, 0.1); /* Simpler shadow */
+            border-radius: 0.75rem; /* Slightly rounded */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 15px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease;
         }
-        /* Hover effect for basic cards */
-        .card:hover {
-            transform: translateY(-5px); 
+        .icon-btn {
+            padding: 0.75rem;
+            border-radius: 9999px;
+            background-color: #e2e8f0;
+            color: #4a5568;
+            transition: all 0.2s ease;
         }
+        .icon-btn:hover {
+            background-color: #cbd5e1;
+            transform: scale(1.05);
+        }
+        .priority-high { background-color: #ef4444; } /* Red */
+        .priority-medium { background-color: #f59e0b; } /* Amber */
+        .priority-low { background-color: #10b981; } /* Emerald */
         
-        /* Styles for the 3D Flip Card (Keeping 3D transition but using simpler card styles) */
-        .curiosity-flip-card {
+        /* --- 3D Flip Card CSS --- */
+        .curiosity-card {
             perspective: 1000px;
-            height: 100%;
+            height: 100px; 
         }
         .flip-card-inner {
             position: relative;
@@ -40,75 +49,64 @@
             text-align: center;
             transition: transform 0.6s;
             transform-style: preserve-3d;
+            border-radius: 0.75rem;
         }
-        .curiosity-flip-card.is-flipped .flip-card-inner {
+        .is-flipped {
             transform: rotateY(180deg);
         }
         .flip-card-front, .flip-card-back {
             position: absolute;
             width: 100%;
             height: 100%;
-            -webkit-backface-visibility: hidden; 
+            -webkit-backface-visibility: hidden;
             backface-visibility: hidden;
-            border-radius: 1.5rem; /* Simpler rounding */
-            box-shadow: none; 
+            border-radius: 0.75rem;
             padding: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
             display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
-            background-color: #ffffff;
-            border: 2px solid transparent;
-            min-height: 120px;
         }
         .flip-card-front {
+            background-color: #f3f4f6;
+            color: #1e293b;
             z-index: 2;
         }
         .flip-card-back {
+            background-color: #e0f2f1; /* Light cyan for contrast */
+            color: #1e293b;
             transform: rotateY(180deg);
-            background-color: #f3f4f6;
-            border-color: #a78bfa;
-        }
-        /* End 3D Flip Card Styles */
-        
-        /* Utility styles for priority circles */
-        .priority-high {
-            background-color: #f87171;
-        }
-        .priority-medium {
-            background-color: #facc15;
-        }
-        .priority-low {
-            background-color: #4ade80;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
         }
 
-        /* Fixed elements styling */
+        /* --- Chatbot CSS --- */
         #chatbot-button {
             position: fixed;
-            bottom: 20px; /* Reverted spacing */
+            bottom: 20px;
             right: 20px;
             z-index: 100;
         }
         #chatbot-container {
             position: fixed;
-            bottom: 90px; /* Reverted spacing */
+            bottom: 90px;
             right: 20px;
             z-index: 100;
             width: 320px;
             height: 400px;
-            border-radius: 1.5rem; /* Simpler rounding */
         }
         #chat-log {
             height: calc(100% - 60px);
             overflow-y: auto;
         }
-        /* Chat Bubbles */
         .message-sent {
             text-align: right;
             background-color: #3b82f6;
             color: white;
             padding: 8px 12px;
-            border-radius: 15px 15px 0 15px; /* Reverted rounding */
+            border-radius: 15px 15px 0 15px;
             margin-left: auto;
             max-width: 80%;
         }
@@ -117,62 +115,69 @@
             background-color: #e5e7eb;
             color: #1f2937;
             padding: 8px 12px;
-            border-radius: 15px 15px 15px 0; /* Reverted rounding */
+            border-radius: 15px 15px 15px 0;
             max-width: 80%;
-        }
-        .curiosity-item {
-            cursor: pointer;
         }
     </style>
 </head>
 <body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
 
-    <div class="container mx-auto card p-6 md:p-10 rounded-[1.5rem]"> <!-- Reverted main card rounding and padding -->
+    <div class="container mx-auto card p-6 md:p-10">
 
-        <!-- Header and Navigation -->
-        <header class="text-center mb-10">
-            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">MyBuddy</h1> <!-- Reverted font size -->
-            <p class="mt-2 text-gray-500">Your all-in-one **web application** for exploration, connection, and growth.</p>
-        </header>
-        
-        <nav class="flex justify-center space-x-4 mb-8">
-            <!-- Curiosity Button (Standard Style, but keeping the Darker Purple) -->
-            <button id="nav-curiosity" class="bg-purple-700 text-white font-semibold py-2 px-4 md:px-6 rounded-full shadow-lg hover:bg-purple-800 transition duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                Curiosity
+        <!-- Initial Load Screen -->
+        <section id="launch-screen" class="text-center p-10">
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">Welcome to MyBuddy</h1>
+            <p class="text-xl text-gray-600 mb-8">Your personalized digital companion.</p>
+            <p class="text-sm text-red-500 mb-6">Running in Local Mode. History is saved in your browser.</p>
+            <button id="launch-button" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-lg shadow-xl hover:bg-gray-700 transition duration-300 transform hover:scale-105">
+                Launch MyBuddy
             </button>
-            <!-- Social Button (Standard Style) -->
-            <button id="nav-social" class="bg-cyan-500 text-white font-semibold py-2 px-4 md:px-6 rounded-full shadow-lg hover:bg-cyan-600 transition duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-                Social
-            </button>
-            <!-- Planner Button (Standard Style) -->
-            <button id="nav-planner" class="bg-rose-500 text-white font-semibold py-2 px-4 md:px-6 rounded-full shadow-lg hover:bg-rose-600 transition duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                Planner
-            </button>
-        </nav>
+        </section>
 
-        <main id="app-content">
-            <!-- This section will be dynamically populated by JavaScript -->
-        </main>
+        <!-- Main Application Content (Initially hidden) -->
+        <div id="main-app" style="display: none;">
+            <!-- Header and Navigation -->
+            <header class="text-center mb-10">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800">MyBuddy Website</h1>
+                <p class="mt-2 text-gray-500">Your all-in-one platform for exploration, connection, and growth.</p>
+            </header>
+            
+            <nav class="flex justify-center space-x-4 mb-8">
+                <button id="nav-curiosity" class="flex items-center space-x-2 bg-purple-700 text-white font-semibold py-2 px-4 md:px-6 rounded-lg shadow-lg hover:bg-purple-800 transition duration-300 transform hover:-translate-y-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.868.5l-.25 1.5a1 1 0 00.868 1.155l1.5.25a1 1 0 001.155-.868l.25-1.5A1 1 0 0010 7zM9 14a1 1 0 100 2h2a1 1 0 100-2H9z" clip-rule="evenodd" /></svg>
+                    <span>Curiosity</span>
+                </button>
+                <button id="nav-social" class="flex items-center space-x-2 bg-cyan-600 text-white font-semibold py-2 px-4 md:px-6 rounded-lg shadow-lg hover:bg-cyan-700 transition duration-300 transform hover:-translate-y-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM15 11a2 2 0 10-4 0v1h4v-1zM4 11a2 2 0 10-4 0v1h4v-1zM11 15v1h-2v-1h2zM9 17a2 2 0 10-4 0v1h4v-1zM17 17a2 2 0 10-4 0v1h4v-1z" /></svg>
+                    <span>Social</span>
+                </button>
+                <button id="nav-planner" class="flex items-center space-x-2 bg-rose-600 text-white font-semibold py-2 px-4 md:px-6 rounded-lg shadow-lg hover:bg-rose-700 transition duration-300 transform hover:-translate-y-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" /></svg>
+                    <span>Planner</span>
+                </button>
+            </nav>
 
-        <footer class="text-center mt-12 text-gray-500 text-sm">
-            <p>&copy; 2025 MyBuddy. All rights reserved.</p>
-        </footer>
+            <main id="app-content">
+                <!-- Content will be dynamically populated -->
+            </main>
+
+            <footer class="text-center mt-12 text-gray-500 text-sm">
+                <p>&copy; 2025 MyBuddy. All rights reserved.</p>
+            </footer>
+        </div>
 
     </div>
 
     <!-- Chatbot UI -->
-    <div id="chatbot-container" class="card p-4 flex flex-col rounded-[1.5rem]" style="display: none;"> <!-- Reverted rounding -->
+    <div id="chatbot-container" class="card p-4 flex flex-col" style="display: none;">
         <div id="chat-log" class="flex-grow space-y-3 mb-4 p-2">
             <div class="message-received">Hello! I'm your MyBuddy assistant. How can I help?</div>
         </div>
         <form id="chat-form" class="flex items-center">
             <input type="text" id="chat-input" placeholder="Type a command..." class="flex-grow px-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-gray-400">
-            <button type="submit" class="ml-2 bg-gray-800 text-white p-3 rounded-full shadow-lg hover:bg-gray-700 transition duration-300">
+            <button type="submit" class="ml-2 bg-gray-800 text-white p-2 rounded-full hover:bg-gray-700 transition duration-300">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l.07-.014a1 1 0 00.569-.938V12.5a1 1 0 011-1h1A1 1 0 018 11.5v3.917c-.36.145-.724.288-1.087.433a1 1 0 00-.638.924L4.82 18.5a1 1 0 00.87.5h1.22c.245 0 .462-.128.583-.346l1.24-2.228a1 1 0 01.597-.432l.06-.013c.12-.027.243-.045.364-.061a1 1 0 00.513-.746V8.25a.75.75 0 00-1.5 0v3.25A2.75 2.75 0 019 14.25h-1v1.25a.75.75 0 001.5 0v-1.25a.75.75 0 00-.75-.75h-.25A.75.75 0 007 13.5v-2.25c-.246-.098-.48-.202-.708-.313-.23-.112-.456-.23-.68-.358a1 1 0 00-1.157.172l-1.996 1.745a.75.75 0 00.896 1.29l1.492-1.303.492.246a1 1 0 00.803 1.258l.192.038c.198.04.398.068.6.084.204.015.41.026.617.026a1 1 0 00.999-.877V6.5a.75.75 0 00-1.5 0v2.75A1.75 1.75 0 0110.894 2.553z" />
+                    <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l.07-.014a1 1 0 00.569-.938V12.5a1 1 0 011-1h1A1 1 0 018 11.5v3.917c-.36.145-.724.288-1.087.433a1 1 0 00-.638.924L4.82 18.5a1 1 0 00.87.5h1.22c.245 0 .462-.128.583-.346l1.24-2.228a1 1 0 01.597-.432l.06-.013c.12-.027.243-.045.364-.061a1 1 0 00.513-.746V8.25a.75.75 0 00-1.5 0v3.25A2.75 2.75 0 0110.894 2.553z" />
                 </svg>
             </button>
         </form>
@@ -186,8 +191,12 @@
     
 
     <script>
-        // Data for each app section
-        const appData = {
+        // --- DATA AND INITIALIZATION ---
+
+        const STORAGE_KEY = 'myBuddyAppData';
+
+        // Initial default data structure: ALL ARRAYS ARE NOW EMPTY
+        let appData = {
             curiosity: {
                 title: "Curiosity Stream",
                 description: "Discover new ideas and subjects tailored to your interests. From academic papers to creative tutorials, a universe of knowledge awaits.",
@@ -205,119 +214,135 @@
                 ]
             },
             social: {
-                title: "Social Sync & Collaboration",
-                description: "Connect with friends, coordinate events, and form study groups with ease. Our 'Consensus Mode' finds the best time for everyone.",
-                events: [
-                    { id: 101, name: "Campus Hackathon", date: "2025-10-15", attendees: 12, host: "Tech Club" },
-                    { id: 102, name: "Creative Writing Workshop", date: "2025-10-20", attendees: 5, host: "English Dept." },
-                    { id: 103, name: "Volunteer Beach Cleanup", date: "2025-10-22", attendees: 8, host: "Eco Society" }
-                ],
-                members: ["Alex", "Jordan", "Sarah", "Chris", "Maria"]
+                title: "Social Sync & Coordination",
+                description: "Connect with friends and coordinate group activities with ease. Our tools help minimize friction and maximize fun.",
+                events: [] // EMPTY ARRAY
             },
             planner: {
                 title: "Flexible Flow Planner",
-                description: "Organize your academic tasks without the pressure. Our planner focuses on major deadlines and includes time for spontaneous exploration.",
-                tasks: [
-                    { id: 1, text: "Write Analytical Essay Draft", completed: false, deadline: "2025-10-01", priority: "high" },
-                    { id: 2, text: "Review Biology Chapter 5", completed: false, deadline: "2025-09-28", priority: "low" },
-                    { id: 3, text: "Plan Study Group Meeting", completed: false, deadline: "2025-09-29", priority: "medium" },
-                    { id: 4, text: "Research Quantum Computing", completed: false, deadline: "2025-10-15", priority: "high" },
-                    { id: 5, text: "Complete Math Homework", completed: false, deadline: "2025-09-30", priority: "medium" }
-                ]
+                description: "Organize your major commitments and priorities without rigid scheduling. Focus on what truly matters.",
+                tasks: [] // EMPTY ARRAY
             }
         };
 
+        let lastInteractedItem = null; // Chatbot memory
+
+        // Load data from localStorage or use defaults
+        function loadData() {
+            try {
+                const storedData = localStorage.getItem(STORAGE_KEY);
+                if (storedData) {
+                    const loadedData = JSON.parse(storedData);
+                    
+                    // Merge loaded data, prioritizing stored tasks/events but keeping default curiosity content
+                    appData.social.events = loadedData.social.events || [];
+                    appData.planner.tasks = loadedData.planner.tasks || [];
+                    
+                    // Ensure full curiosity content list is preserved 
+                    // (we don't want the user to accidentally delete the article list)
+                    const defaultContent = appData.curiosity.content;
+                    appData.curiosity = loadedData.curiosity || appData.curiosity;
+                    appData.curiosity.content = defaultContent;
+
+                }
+            } catch (error) {
+                console.error("Error loading localStorage:", error);
+                // If loading fails (e.g., corrupted data), proceed with empty arrays
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (error) {
+                console.error("Error saving to localStorage:", error);
+            }
+        }
+
+        // --- DOM Elements ---
+        const launchScreen = document.getElementById('launch-screen');
+        const mainApp = document.getElementById('main-app');
+        const launchButton = document.getElementById('launch-button');
         const appContent = document.getElementById('app-content');
         const navCuriosity = document.getElementById('nav-curiosity');
         const navSocial = document.getElementById('nav-social');
         const navPlanner = document.getElementById('nav-planner');
-
-        // Chatbot elements
         const chatbotButton = document.getElementById('chatbot-button');
         const chatbotContainer = document.getElementById('chatbot-container');
         const chatForm = document.getElementById('chat-form');
         const chatInput = document.getElementById('chat-input');
         const chatLog = document.getElementById('chat-log');
 
-        // State variables for chatbot memory
-        let lastInteractedItem = null;
-
         // --- Utility Functions ---
-
-        function copyToClipboard(text, element) {
-            // Use document.execCommand('copy') for better compatibility in sandboxed environments
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            
-            // Visual confirmation
-            const originalText = element.textContent;
-            element.textContent = 'Copied!';
-            element.classList.remove('bg-purple-600');
-            element.classList.remove('bg-purple-700'); 
-            element.classList.add('bg-green-500');
-            
-            setTimeout(() => {
-                element.textContent = originalText;
-                element.classList.remove('bg-green-500');
-                element.classList.add('bg-purple-600'); 
-            }, 1000);
-        }
-        
-        // --- Core Content Logic ---
 
         // Function to select a random subset of content (simulates daily update)
         function selectDailyContent() {
             const allContent = appData.curiosity.content;
+            const shuffled = [...allContent];
             // Fisher-Yates (Knuth) Shuffle algorithm
-            for (let i = allContent.length - 1; i > 0; i--) {
+            for (let i = shuffled.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [allContent[i], allContent[j]] = [allContent[j], allContent[i]];
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
             }
             // Return the first 4 items
-            return allContent.slice(0, 4);
+            return shuffled.slice(0, 4);
         }
 
-        // Function to render the Curiosity Stream section
+        function copyToClipboard(text) {
+            if (!navigator.clipboard) {
+                // Fallback for older browsers or restricted environments
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed"; 
+                textArea.style.opacity = 0;
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                } catch (err) {
+                    console.error('Fallback: Unable to copy', err);
+                }
+                document.body.removeChild(textArea);
+                return;
+            }
+            navigator.clipboard.writeText(text).then(() => {
+                // Success feedback handled in the flip logic
+            }).catch(err => {
+                console.error('Async: Could not copy text: ', err);
+            });
+        }
+
+        // --- Rendering Functions ---
+
         function renderCuriosity() {
             const data = appData.curiosity;
-            const dailyContent = selectDailyContent(); // Get randomized content
+            const dailyContent = selectDailyContent(); 
             
             let html = `
-                <section class="p-4 md:p-6 bg-purple-50 rounded-xl"> <!-- Reverted Section Padding/Rounding -->
-                    <h2 class="text-3xl font-bold text-purple-600 mb-2">${data.title}</h2>
+                <section class="p-4 md:p-6 bg-purple-50 rounded-xl">
+                    <h2 class="text-3xl font-bold text-purple-700 mb-2">${data.title}</h2>
                     <p class="text-gray-600 mb-6">${data.description}</p>
-                    <div class="space-y-4"> <!-- Reverted spacing -->
+                    <div class="space-y-4">
                         ${dailyContent.map((item, index) => `
-                            <div class="curiosity-flip-card h-32" data-url="${item.url}" data-index="${index}"> <!-- Reverted card height -->
+                            <div id="curiosity-card-${index}" class="curiosity-card">
                                 <div class="flip-card-inner">
-                                    
-                                    <!-- FRONT FACE (Article Info) -->
-                                    <div class="flip-card-front curiosity-item p-4 hover:border-purple-400 rounded-xl"> <!-- Reverted rounding -->
-                                        <svg class="w-8 h-8 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2-2a.5.5 0 00-.5.5v15a.5.5 0 00.5.5h8a.5.5 0 00.5-.5V2.5a.5.5 0 00-.5-.5H6z" clip-rule="evenodd" />
-                                            <path d="M10 8a1 1 0 00-1 1v2a1 1 0 102 0V9a1 1 0 00-1-1zM5 13a1 1 0 100 2h10a1 1 0 100-2H5z" />
-                                        </svg>
-                                        <div class="ml-4 flex-grow text-left">
+                                    <div class="flip-card-front flex items-center space-x-4 cursor-pointer" data-url="${item.url}">
+                                        <svg class="w-8 h-8 text-purple-700 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V4zm2-2a.5.5 0 00-.5.5v15a.5.5 0 00.5.5h6a.5.5 0 00.5-.5V2.5a.5.5 0 00-.5-.5H7zm3 10a1 1 0 100 2 1 1 0 000-2z"/></svg>
+                                        <div class="text-left flex-1">
                                             <h3 class="font-semibold text-lg text-gray-800">${item.title}</h3>
                                             <p class="text-sm text-gray-500">${item.type} by ${item.source}</p>
                                         </div>
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-500 ml-auto" viewBox="0 0 20 20" fill="currentColor">
-                                            <path d="M11 3a1 1 0 100 2h4a1 1 0 001-1V4a1 1 0 10-2 0v1h-3zM8 4a1 1 0 10-2 0v1H4a1 1 0 00-1 1v10a2 2 0 002 2h10a2 2 0 002-2V8a1 1 0 10-2 0v8H6V6h2a1 1 0 002 0z" />
-                                        </svg>
                                     </div>
-
-                                    <!-- BACK FACE (Link Display) -->
-                                    <div class="flip-card-back p-4 space-y-3 rounded-xl"> <!-- Reverted rounding -->
-                                        <p class="text-xs font-mono text-gray-700 break-all" id="link-${index}"></p>
-                                        <button class="copy-link-btn bg-purple-600 text-white font-semibold py-2 px-6 rounded-full shadow-md transition duration-300 hover:bg-purple-700">
+                                    <div class="flip-card-back space-y-3 p-4">
+                                        <p class="text-sm font-semibold text-gray-700">Copy Link to Read:</p>
+                                        <input id="link-input-${index}" type="text" value="${item.url}" readonly class="w-full text-xs p-1 border border-cyan-400 rounded-lg text-center bg-white overflow-hidden text-ellipsis">
+                                        <button class="copy-link-btn bg-cyan-600 text-white text-sm font-bold py-2 px-4 rounded-full shadow-md hover:bg-cyan-700 transition duration-200" data-url="${item.url}">
                                             Copy Link
                                         </button>
+                                        <span id="copy-status-${index}" class="text-xs text-green-600 font-bold hidden">Copied!</span>
                                     </div>
-
                                 </div>
                             </div>
                         `).join('')}
@@ -325,45 +350,80 @@
                 </section>
             `;
             appContent.innerHTML = html;
+
+            // Add event listeners for the 3D flip and copy functionality
+            document.querySelectorAll('.flip-card-front').forEach(front => {
+                const cardInner = front.closest('.flip-card-inner');
+                const card = front.closest('.curiosity-card');
+                const url = front.dataset.url;
+                const index = card.id.split('-').pop();
+
+                front.addEventListener('click', () => {
+                    cardInner.classList.toggle('is-flipped');
+                });
+
+                // Add event listener to the back side for copy functionality
+                const back = cardInner.querySelector('.flip-card-back');
+                back.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('copy-link-btn')) {
+                        e.stopPropagation(); // Prevent the flip back
+                        copyToClipboard(e.target.dataset.url);
+                        
+                        const statusSpan = document.getElementById(`copy-status-${index}`);
+                        statusSpan.classList.remove('hidden');
+                        e.target.textContent = 'Copied!';
+                        
+                        setTimeout(() => {
+                            statusSpan.classList.add('hidden');
+                            e.target.textContent = 'Copy Link';
+                        }, 1500);
+                    } else {
+                        // Flip back if they click the back area outside the button/input
+                        cardInner.classList.remove('is-flipped');
+                    }
+                });
+            });
         }
 
-        // Function to render the Social section
         function renderSocial() {
             const data = appData.social;
-            // Ensure events have unique IDs for manipulation
-            data.events.forEach((e, i) => { if (!e.id) e.id = 100 + i; });
             
+            // Check if events array is empty and show a message if so
+            const eventsListHTML = data.events.filter(e => !e.completed).length === 0 
+                ? `<p class="text-gray-500 italic p-4 text-center">No events scheduled. Use the form below or the chatbot to add one!</p>`
+                : data.events.filter(e => !e.completed).map((event, index) => `
+                    <div class="flex items-center p-4 card border-2 border-transparent transition duration-300">
+                        <input type="checkbox" id="event-${index}" data-name="${event.name}" class="h-5 w-5 text-cyan-600 rounded focus:ring-cyan-500 event-checkbox">
+                        <label for="event-${index}" class="ml-4 flex-1 text-gray-800 cursor-pointer">
+                            ${event.name}
+                            <span class="block text-sm font-medium text-gray-500">Date: ${event.date} | Attendees: ${event.attendees}</span>
+                        </label>
+                    </div>
+                `).join('');
+
             let html = `
-                <section class="p-4 md:p-6 bg-cyan-50 rounded-xl"> <!-- Reverted Section Padding/Rounding -->
+                <section class="p-4 md:p-6 bg-cyan-50 rounded-xl">
                     <h2 class="text-3xl font-bold text-cyan-600 mb-2">${data.title}</h2>
                     <p class="text-gray-600 mb-6">${data.description}</p>
                     
-                    <div class="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-8"> <!-- Reverted spacing -->
-                        <!-- Events List (Now a Removable Checklist) -->
+                    <div class="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-8">
+                        <!-- Events List -->
                         <div class="md:w-1/2">
-                            <h3 class="text-xl font-semibold mb-4 text-gray-700">Upcoming Events Checklist</h3>
-                            <div id="event-checklist" class="space-y-4">
-                                ${data.events.map(event => `
-                                    <div class="flex items-center p-4 card border-2 border-transparent transition duration-300 rounded-xl hover:border-cyan-300">
-                                        <input type="checkbox" id="event-check-${event.id}" data-id="${event.id}" class="remove-event-checkbox h-5 w-5 text-cyan-600 rounded focus:ring-cyan-500">
-                                        <label for="event-check-${event.id}" class="ml-4 flex-1 text-gray-800 cursor-pointer">
-                                            <span class="font-semibold">${event.name}</span>
-                                            <span class="block text-sm text-gray-500">Date: ${event.date} | Attendees: ${event.attendees}</span>
-                                        </label>
-                                    </div>
-                                `).join('')}
+                            <h3 class="text-xl font-semibold mb-4">Upcoming Events</h3>
+                            <div class="space-y-4" id="social-events-list">
+                                ${eventsListHTML}
                             </div>
                         </div>
 
                         <!-- Add Event Form -->
                         <div class="md:w-1/2">
-                            <h3 class="text-xl font-semibold mb-4 text-gray-700">Create a New Event</h3>
-                            <div class="p-6 card rounded-xl"> <!-- Reverted rounding -->
+                            <h3 class="text-xl font-semibold mb-4">Schedule New Event</h3>
+                            <div class="p-6 card">
                                 <form id="add-event-form" class="space-y-4">
-                                    <input type="text" id="event-name" placeholder="Event Name" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500"> <!-- Reverted rounding -->
-                                    <input type="date" id="event-date" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500"> <!-- Reverted rounding -->
-                                    <input type="number" id="event-attendees" placeholder="Estimated Attendees" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500"> <!-- Reverted rounding -->
-                                    <button type="submit" class="w-full bg-cyan-500 text-white font-semibold py-2 rounded-xl shadow-lg hover:bg-cyan-600 transition duration-300">
+                                    <input type="text" id="event-name" placeholder="Event Name" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                    <input type="date" id="event-date" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                    <input type="number" id="event-attendees" placeholder="Estimated Attendees" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                    <button type="submit" class="w-full bg-cyan-600 text-white font-semibold py-2 rounded-lg shadow-lg hover:bg-cyan-700 transition duration-300">
                                         Add Event
                                     </button>
                                 </form>
@@ -374,37 +434,37 @@
             `;
             appContent.innerHTML = html;
             
-            // Function to handle removing events
-            function handleEventRemoval(e) {
-                const eventId = parseInt(e.target.dataset.id);
-                // Filter out the event to remove it
-                appData.social.events = appData.social.events.filter(event => event.id !== eventId);
-                renderSocial(); // Re-render to update UI
-            }
-
-            // Add event listeners for the new event form
+            // Add event listener for the form
             document.getElementById('add-event-form').addEventListener('submit', (e) => {
                 e.preventDefault();
-                const newId = appData.social.events.length > 0 ? Math.max(...appData.social.events.map(e => e.id)) + 1 : 101;
                 const newEvent = {
-                    id: newId,
                     name: document.getElementById('event-name').value,
                     date: document.getElementById('event-date').value,
-                    attendees: document.getElementById('event-attendees').value,
-                    host: "You"
+                    attendees: parseInt(document.getElementById('event-attendees').value),
+                    host: "You",
+                    completed: false
                 };
                 appData.social.events.push(newEvent);
                 lastInteractedItem = { type: 'event', data: newEvent };
+                saveData();
                 renderSocial(); // Re-render to show the new event
             });
-            
-            // Add event listener for event removal checkboxes
-            document.querySelectorAll('.remove-event-checkbox').forEach(checkbox => {
-                checkbox.addEventListener('change', handleEventRemoval);
+
+            // Add event listener for removal checkboxes
+            document.querySelectorAll('.event-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        const eventName = e.target.dataset.name;
+                        // Mark event as completed before filtering
+                        appData.social.events = appData.social.events.filter(event => event.name !== eventName);
+                        saveData();
+                        // Re-render after a short delay for visual confirmation
+                        setTimeout(renderSocial, 300); 
+                    }
+                });
             });
         }
 
-        // Function to render the Planner section
         function renderPlanner() {
             const data = appData.planner;
 
@@ -426,44 +486,54 @@
                 groups[key].push(task);
                 return groups;
             }, {});
+            
+            // Check if tasks array is empty to display a welcome message
+            const hasTasks = data.tasks.length > 0;
+            
+            let tasksHTML = '';
+            if (!hasTasks) {
+                tasksHTML = `<p class="text-gray-500 italic p-4 text-center">No tasks currently scheduled. Use the form below or the chatbot to add your first commitment!</p>`;
+            } else {
+                tasksHTML = Object.keys(tasksByPriority).map(priority => `
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 capitalize text-gray-800">${priority} Priority</h3>
+                        <div class="space-y-4">
+                            ${tasksByPriority[priority].map(task => `
+                                <div class="flex items-center p-4 card hover:border-rose-300 border-2 border-transparent transition duration-300">
+                                    <input type="checkbox" id="task-${task.id}" data-id="${task.id}" class="h-5 w-5 text-rose-600 rounded focus:ring-rose-500 task-checkbox">
+                                    <label for="task-${task.id}" class="ml-4 flex-1 text-gray-800 cursor-pointer">
+                                        ${task.text}
+                                        <span class="block text-sm font-medium text-gray-500">Due: ${task.deadline}</span>
+                                    </label>
+                                    <div class="h-4 w-4 rounded-full ${'priority-' + task.priority}"></div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
 
             let html = `
-                <section class="p-4 md:p-6 bg-rose-50 rounded-xl"> <!-- Reverted Section Padding/Rounding -->
+                <section class="p-4 md:p-6 bg-rose-50 rounded-xl">
                     <h2 class="text-3xl font-bold text-rose-600 mb-2">${data.title}</h2>
                     <p class="text-gray-600 mb-6">${data.description}</p>
                     
-                    <div class="space-y-4"> <!-- Reverted spacing -->
-                        ${Object.keys(tasksByPriority).map(priority => `
-                            <div>
-                                <h3 class="text-xl font-semibold mb-2 capitalize text-gray-700">${priority} Priority</h3> <!-- Reverted margin -->
-                                <div class="space-y-4">
-                                    ${tasksByPriority[priority].map(task => `
-                                        <div class="flex items-center p-4 card hover:border-rose-300 border-2 border-transparent transition duration-300 rounded-xl"> <!-- Reverted rounding/padding -->
-                                            <input type="checkbox" id="task-${task.id}" data-id="${task.id}" class="h-5 w-5 text-rose-600 rounded focus:ring-rose-500"> <!-- Reverted checkbox size/rounding -->
-                                            <label for="task-${task.id}" class="ml-4 flex-1 text-gray-800 cursor-pointer">
-                                                <span class="text-base font-medium">${task.text}</span>
-                                                <span class="block text-sm text-gray-500 mt-0.5">Due: ${task.deadline}</span>
-                                            </label>
-                                            <div class="h-4 w-4 rounded-full ${'priority-' + task.priority} flex-shrink-0 ml-4"></div>
-                                        </div>
-                                    `).join('')}
-                                </div>
-                            </div>
-                        `).join('')}
+                    <div class="space-y-6">
+                        ${tasksHTML}
                     </div>
 
-                    <div class="mt-8 p-6 card rounded-xl"> <!-- Reverted rounding -->
+                    <div class="mt-8 p-6 card">
                         <h3 class="text-xl font-semibold mb-4">Add a New Task</h3>
                         <form id="add-task-form" class="space-y-4">
-                            <input type="text" id="task-text" placeholder="Task description" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500"> <!-- Reverted rounding -->
-                            <input type="date" id="task-deadline" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500"> <!-- Reverted rounding -->
-                            <select id="task-priority" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500"> <!-- Reverted rounding -->
+                            <input type="text" id="task-text" placeholder="Task description" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <input type="date" id="task-deadline" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <select id="task-priority" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500">
                                 <option value="" disabled selected>Select Priority</option>
                                 <option value="high">High</option>
                                 <option value="medium">Medium</option>
                                 <option value="low">Low</option>
                             </select>
-                            <button type="submit" class="w-full bg-rose-500 text-white font-semibold py-2 rounded-xl shadow-lg hover:bg-rose-600 transition duration-300">
+                            <button type="submit" class="w-full bg-rose-600 text-white font-semibold py-2 rounded-lg shadow-lg hover:bg-rose-700 transition duration-300">
                                 Add Task
                             </button>
                         </form>
@@ -485,87 +555,48 @@
                 };
                 appData.planner.tasks.push(newTask);
                 lastInteractedItem = { type: 'task', data: newTask };
+                saveData();
                 renderPlanner(); // Re-render to show the new task
             });
             
-            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            document.querySelectorAll('.task-checkbox').forEach(checkbox => {
                 checkbox.addEventListener('change', (e) => {
                     const taskId = parseInt(e.target.dataset.id);
-                    const task = appData.planner.tasks.find(t => t.id === taskId);
-                    if (task) {
+                    if (e.target.checked) {
+                        // Filter out the completed task
                         appData.planner.tasks = appData.planner.tasks.filter(t => t.id !== taskId);
-                        renderPlanner(); // Re-render to update UI
+                        saveData();
+                        // Re-render after a short delay for visual confirmation
+                        setTimeout(renderPlanner, 300);
                     }
                 });
             });
         }
 
-        // --- Event Delegation for Curiosity Stream Links (The Fix) ---
-        appContent.addEventListener('click', (e) => {
-            let target = e.target;
-            
-            // 1. Handle Flip Card Click
-            let flipCard = target;
-            while (flipCard && !flipCard.classList.contains('curiosity-flip-card')) {
-                flipCard = flipCard.parentElement;
-            }
+        // --- Core App Control ---
+        function startApp() {
+            // NOTE: Must check local storage *before* checking the launch button,
+            // as local storage might contain old, previously saved data.
+            loadData(); 
+            launchScreen.style.display = 'none';
+            mainApp.style.display = 'block';
+            chatbotButton.style.display = 'block';
+            renderCuriosity(); // Start on the Curiosity tab
+        }
 
-            if (flipCard && flipCard.classList.contains('curiosity-flip-card')) {
-                const inner = flipCard.querySelector('.flip-card-inner');
-                const backLinkElement = flipCard.querySelector('.flip-card-back p');
-                const url = flipCard.dataset.url;
-
-                // Check if the click was on the "Copy Link" button itself
-                if (target.classList.contains('copy-link-btn')) {
-                    const linkId = target.dataset.index; // Use index to generate ID
-                    const linkText = url; // The URL is in the data-url attribute
-                    
-                    // Create a temporary element for copying
-                    const tempElement = document.createElement('div');
-                    tempElement.id = 'temp-link-copy';
-                    tempElement.textContent = linkText;
-                    document.body.appendChild(tempElement);
-                    copyToClipboard(linkText, target);
-                    document.body.removeChild(tempElement);
-
-                    return; // Stop propagation to prevent flip back
-                }
-
-                // Toggle the flip class
-                flipCard.classList.toggle('is-flipped');
-
-                // If flipping to the back, populate the link text
-                if (flipCard.classList.contains('is-flipped') && backLinkElement && url) {
-                    // Update button link ID dynamically since 'link-${index}' isn't unique across renders
-                    const copyBtn = flipCard.querySelector('.copy-link-btn');
-                    copyBtn.setAttribute('data-link-id', flipCard.dataset.index);
-
-                    backLinkElement.textContent = url;
-                }
-            }
-        });
-
-
-        // Initial rendering of the app
-        document.addEventListener('DOMContentLoaded', () => {
-            renderCuriosity();
-        });
-
-        // Event listeners for navigation buttons
+        // Event listeners for launch and navigation
+        launchButton.addEventListener('click', startApp);
         navCuriosity.addEventListener('click', () => renderCuriosity());
         navSocial.addEventListener('click', () => renderSocial());
         navPlanner.addEventListener('click', () => renderPlanner());
         
-        // Chatbot logic
+        // --- Chatbot Logic ---
+
         let chatbotVisible = false;
 
         chatbotButton.addEventListener('click', () => {
             chatbotVisible = !chatbotVisible;
-            if (chatbotVisible) {
-                chatbotContainer.style.display = 'flex';
-            } else {
-                chatbotContainer.style.display = 'none';
-            }
+            chatbotContainer.style.display = chatbotVisible ? 'flex' : 'none';
         });
 
         chatForm.addEventListener('submit', (e) => {
@@ -603,44 +634,43 @@
                         const priorityMatch = msg.match(/(high|medium|low)\s+priority/);
                         const deadlineMatch = msg.match(/(?:by|on|due)\s+([\d-]+)/);
                         
-                        // Find the actual task object in the appData array
                         const taskToUpdate = appData.planner.tasks.find(t => t.id === data.id);
-                        
-                        if (taskToUpdate) {
-                            if (priorityMatch) {
-                                taskToUpdate.priority = priorityMatch[1];
-                                botResponse = `Priority for "${taskToUpdate.text}" updated to ${priorityMatch[1]}.`;
-                                action = renderPlanner;
-                                return true;
-                            }
-                            if (deadlineMatch) {
-                                taskToUpdate.deadline = deadlineMatch[1];
-                                botResponse = `Deadline for "${taskToUpdate.text}" updated to ${deadlineMatch[1]}.`;
-                                action = renderPlanner;
-                                return true;
-                            }
+                        if (!taskToUpdate) return false;
+
+                        if (priorityMatch) {
+                            taskToUpdate.priority = priorityMatch[1];
+                            botResponse = `Priority for "${taskToUpdate.text}" updated to ${priorityMatch[1]}.`;
+                            action = renderPlanner;
+                            saveData();
+                            return true;
+                        }
+                        if (deadlineMatch) {
+                            taskToUpdate.deadline = deadlineMatch[1];
+                            botResponse = `Deadline for "${taskToUpdate.text}" updated to ${deadlineMatch[1]}.`;
+                            action = renderPlanner;
+                            saveData();
+                            return true;
                         }
                     } else if (type === 'event') {
                         const dateMatch = msg.match(/(?:by|on|due)\s+([\w\d\s-]+)/);
                         const attendeesMatch = msg.match(/(\d+)\s+attendees?/);
 
-                        // Find the actual event object in the appData array
-                        // Since 'name' is often unique, we use it for finding events.
-                        const eventToUpdate = appData.social.events.find(e => e.id === data.id);
+                        const eventToUpdate = appData.social.events.find(e => e.name === data.name);
+                        if (!eventToUpdate) return false;
 
-                        if (eventToUpdate) {
-                            if (dateMatch) {
-                                eventToUpdate.date = dateMatch[1];
-                                botResponse = `Date for "${eventToUpdate.name}" updated to ${dateMatch[1]}.`;
-                                action = renderSocial;
-                                return true;
-                            }
-                            if (attendeesMatch) {
-                                eventToUpdate.attendees = parseInt(attendeesMatch[1]);
-                                botResponse = `Attendees for "${eventToUpdate.name}" updated to ${attendeesMatch[1]}.`;
-                                action = renderSocial;
-                                return true;
-                            }
+                        if (dateMatch) {
+                            eventToUpdate.date = dateMatch[1];
+                            botResponse = `Date for "${eventToUpdate.name}" updated to ${dateMatch[1]}.`;
+                            action = renderSocial;
+                            saveData();
+                            return true;
+                        }
+                        if (attendeesMatch) {
+                            eventToUpdate.attendees = parseInt(attendeesMatch[1]);
+                            botResponse = `Attendees for "${eventToUpdate.name}" updated to ${attendeesMatch[1]}.`;
+                            action = renderSocial;
+                            saveData();
+                            return true;
                         }
                     }
                 }
@@ -677,13 +707,14 @@
                     };
                     appData.planner.tasks.push(newTask);
                     lastInteractedItem = { type: 'task', data: newTask };
+                    saveData();
                     botResponse = `Task "${newTask.text}" has been added to your planner.`;
                     action = renderPlanner;
                 } else {
-                    botResponse = "I can add that task for you, but I need a little more information. Please include a description, a specific deadline (like YYYY-MM-DD), and a priority (high, medium, or low).";
+                    botResponse = "I can add that task for you, but I need a description, a specific deadline (like YYYY-MM-DD), and a priority (high, medium, or low).";
                 }
             } else if (isAddEvent) {
-                const eventNameRegex = /(?:event|for)\s*(.*?)(?:\s+on|\s+with|$)/i;
+                const eventNameRegex = /(?:event|for)\s*(.*?)(?: on|\s+with|$)/i;
                 const dateRegex = /(?:on|by)\s+([\w\d\s-]+)/i;
                 const attendeesRegex = /(\d+)\s+attendees?/i;
                 
@@ -692,16 +723,16 @@
                 const attendeesMatch = message.match(attendeesRegex);
                 
                 if (eventNameMatch && dateMatch && attendeesMatch) {
-                    const newId = appData.social.events.length > 0 ? Math.max(...appData.social.events.map(e => e.id)) + 1 : 101;
                     const newEvent = {
-                        id: newId,
                         name: eventNameMatch[1].trim(),
                         date: dateMatch[1].trim(),
                         attendees: parseInt(attendeesMatch[1]),
-                        host: "You"
+                        host: "You",
+                        completed: false
                     };
                     appData.social.events.push(newEvent);
                     lastInteractedItem = { type: 'event', data: newEvent };
+                    saveData();
                     botResponse = `Event "${newEvent.name}" has been added to your social calendar.`;
                     action = renderSocial;
                 } else {
@@ -717,9 +748,10 @@
                 botResponse = "Switching to the Flexible Flow Planner. Time to get organized!";
                 action = renderPlanner;
             } else {
-                botResponse = "I'm ready to assist! I can help you add tasks or events, modify the last item we discussed, or navigate to any section (Curiosity, Social, or Planner).";
+                botResponse = "I'm ready to assist! I can help you add or modify tasks/events, or navigate to any section (Curiosity, Social, or Planner).";
             }
             
+            // Update the thinking message with the final response
             thinkingMessage.textContent = botResponse;
 
             if (action) {
