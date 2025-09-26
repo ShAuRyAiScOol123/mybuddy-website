@@ -22,13 +22,6 @@
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 15px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease;
         }
-        .icon-btn {
-            padding: 0.75rem;
-            border-radius: 9999px;
-            background-color: #e2e8f0;
-            color: #4a5568;
-            transition: all 0.2s ease;
-        }
         .icon-btn:hover {
             background-color: #cbd5e1;
             transform: scale(1.05);
@@ -128,7 +121,6 @@
         <section id="launch-screen" class="text-center p-10">
             <h1 class="text-5xl font-bold text-gray-800 mb-4">Welcome to MyBuddy</h1>
             <p class="text-xl text-gray-600 mb-8">Your personalized digital companion.</p>
-            <p class="text-sm text-red-500 mb-6">Running in Local Mode. History is saved in your browser.</p>
             <button id="launch-button" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-lg shadow-xl hover:bg-gray-700 transition duration-300 transform hover:scale-105">
                 Launch MyBuddy
             </button>
@@ -311,6 +303,87 @@
                 console.error('Async: Could not copy text: ', err);
             });
         }
+        
+        // UTILITY FUNCTION: Converts flexible date strings to YYYY-MM-DD
+        function normalizeDate(dateString) {
+            // Attempt 1: YYYY-MM-DD format (Standard HTML date input)
+            if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+                return dateString;
+            }
+            
+            // Month map for natural language parsing
+            const monthMap = {
+                'jan': '01', 'feb': '02', 'mar': '03', 'apr': '04', 'may': '05', 'jun': '06',
+                'jul': '07', 'aug': '08', 'sep': '09', 'oct': '10', 'nov': '11', 'dec': '12',
+                'january': '01', 'february': '02', 'march': '03', 'april': '04', 'june': '06',
+                'july': '07', 'august': '08', 'september': '09', 'october': '10', 'november': '11', 'december': '12'
+            };
+
+            // Attempt 2: Natural Language (e.g., 27th september 2025, sep 27 2025)
+            // Regex matches: Day (with optional ordinal), Month (full or abbr), Year (optional)
+            const nlMatch = dateString.match(/(\d{1,2})(?:st|nd|rd|th)?[\s\/-]*([a-zA-Z]{3,})[\s\/-]*(\d{4})?/i) ||
+                            dateString.match(/([a-zA-Z]{3,})[\s\/-]*(\d{1,2})(?:st|nd|rd|th)?[\s\/-]*(\d{4})?/i);
+
+            if (nlMatch) {
+                let day, monthName, year;
+                
+                // Determine pattern match (DD MONTH YYYY or MONTH DD YYYY)
+                if (nlMatch[2] && monthMap[nlMatch[2].toLowerCase().substring(0, 3)]) {
+                    // Pattern: DD MONTH YYYY (e.g., 27th september 2025)
+                    day = nlMatch[1];
+                    monthName = nlMatch[2];
+                    year = nlMatch[3];
+                } else if (nlMatch[1] && monthMap[nlMatch[1].toLowerCase().substring(0, 3)]) { 
+                    // Pattern: MONTH DD YYYY (e.g., september 27 2025)
+                    monthName = nlMatch[1];
+                    day = nlMatch[2];
+                    year = nlMatch[3];
+                }
+
+                if (day && monthName) {
+                    const shortMonth = monthName.toLowerCase().substring(0, 3);
+                    const mm = monthMap[shortMonth];
+                    
+                    // Default to current year if year is omitted (2025 in this context)
+                    const yy = year || new Date().getFullYear().toString(); 
+                    
+                    if (mm) {
+                        const dd = day.replace(/(\d+)(st|nd|rd|th)/, '$1').padStart(2, '0'); // Clean ordinal and pad
+                        return `${yy}-${mm}-${dd}`;
+                    }
+                }
+            }
+
+            // Attempt 3: DD/MM/YYYY or DD-MM-YYYY format
+            const dmyMatch = dateString.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+            if (dmyMatch) {
+                const [_, day, month, year] = dmyMatch;
+                const mm = month.padStart(2, '0');
+                const dd = day.padStart(2, '0');
+                return `${year}-${mm}-${dd}`;
+            }
+
+            // Attempt 4: YYYY/MM/DD or YYYY-MM-DD
+            const ymdMatch = dateString.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+             if (ymdMatch) {
+                const [_, year, month, day] = ymdMatch;
+                const mm = month.padStart(2, '0');
+                const dd = day.padStart(2, '0');
+                return `${year}-${mm}-${dd}`;
+            }
+
+            // Final fallback
+            const date = new Date(dateString);
+            if (!isNaN(date) && dateString.length > 3) {
+                const year = date.getFullYear();
+                const month = (date.getMonth() + 1).toString().padStart(2, '0');
+                const day = date.getDate().toString().padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+
+            return null; // Return null if date cannot be parsed reliably
+        }
+
 
         // --- Rendering Functions ---
 
@@ -602,6 +675,10 @@
             const message = chatInput.value.trim();
             if (message === '') return;
 
+            // Define regexes outside the if blocks so they are accessible for cleanup
+            const dateRegex = /(?:date|by|on|due)\s+([\d\/-]+|\w+\s+\d{1,2}(?:st|nd|rd|th)?)[\s\/-]*(\d{4})?/i;
+            const priorityRegex = /(high|medium|low)\s+priority/i;
+            
             // Add user message to chat log
             const userMessageDiv = document.createElement('div');
             userMessageDiv.classList.add('message-sent', 'p-2', 'rounded-lg', 'my-2');
@@ -629,7 +706,8 @@
                 if (isChange && lastInteractedItem) {
                     const { type, data } = lastInteractedItem;
                     if (type === 'task') {
-                        const priorityMatch = msg.match(/(high|medium|low)\s+priority/);
+                        // Redeclare regex for local scope if needed, or use defined ones
+                        const priorityMatch = msg.match(priorityRegex); 
                         const deadlineMatch = msg.match(/(?:by|on|due)\s+([\d-]+)/);
                         
                         const taskToUpdate = appData.planner.tasks.find(t => t.id === data.id);
@@ -676,7 +754,7 @@
             }
 
             // Check for task addition
-            const addTaskKeywords = ['add task', 'new task', 'create a task', 'add a task', 'task to do'];
+            const addTaskKeywords = ['add task', 'new task', 'create a task', 'add a task', 'task to do', 'work', 'project', 'assignment'];
             const isAddTask = addTaskKeywords.some(keyword => lowerCaseMessage.includes(keyword));
             
             // Check for event addition
@@ -686,30 +764,60 @@
             if (handleModification(lowerCaseMessage)) {
                 // Modification handled, exit here.
             } else if (isAddTask) {
-                const textRegex = /(?:task|to do|add|create)\s*(.*?)(?:\s+by|\s+on|\s+due|\s+with|$)/i;
-                const deadlineRegex = /(?:by|on|due)\s+([\d-]+)/i;
-                const priorityRegex = /(high|medium|low)\s+priority/i;
+                // Match parts
+                const dateMatch = message.match(dateRegex); // Use declared regex
+                const priorityMatch = message.match(priorityRegex); // Use declared regex
 
-                const textMatch = message.match(textRegex);
-                const deadlineMatch = message.match(deadlineRegex);
-                const priorityMatch = message.match(priorityRegex);
+                let deadline = null;
+                let priority = (priorityMatch && priorityMatch[1].toLowerCase()) || "medium"; 
 
-                if (textMatch && deadlineMatch && priorityMatch) {
+                // 1. Process Date
+                if (dateMatch && dateMatch[1]) {
+                    // Combine date parts if necessary (e.g., handles "2025-09-27" being raw date)
+                    const rawDate = dateMatch[1].trim() + (dateMatch[2] ? ' ' + dateMatch[2] : ''); 
+                    deadline = normalizeDate(rawDate);
+                }
+                
+                // 2. Extract and Clean Title
+                let taskText = message;
+                
+                // Remove Priority phrases
+                taskText = taskText.replace(priorityRegex, '').trim();
+                
+                // Remove Date phrases (requires two steps due to the complexity of the regex)
+                if (dateMatch) {
+                    // Re-match the specific date string captured and remove it
+                    taskText = taskText.replace(new RegExp(dateMatch[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '').trim();
+                }
+
+                // Remove known command starters: "add a task titled", "task titled", "add task", "task", "with the", "in"
+                const commandStripRegex = /\s*(?:add a task titled|task titled|add task|task|with the|in|titled|add|a|an|on the date)\s*/ig;
+                taskText = taskText.replace(commandStripRegex, ' ').trim();
+
+                // Clean up any remaining leading/trailing punctuation or excessive whitespace
+                taskText = taskText.replace(/[\,\.]/g, '').trim().replace(/\s+/g, ' ');
+                
+                // Fallback to "Untitled Task" if cleanup leaves nothing useful
+                if (taskText.length === 0) taskText = "Untitled Task";
+
+                
+                // Final check: do we have a date?
+                if (deadline) {
                     const newId = appData.planner.tasks.length > 0 ? Math.max(...appData.planner.tasks.map(t => t.id)) + 1 : 1;
                     const newTask = {
                         id: newId,
-                        text: textMatch[1].trim(),
+                        text: taskText,
                         completed: false,
-                        deadline: deadlineMatch[1].trim(),
-                        priority: priorityMatch[1].toLowerCase()
+                        deadline: deadline,
+                        priority: priority
                     };
                     appData.planner.tasks.push(newTask);
                     lastInteractedItem = { type: 'task', data: newTask };
                     saveData();
-                    botResponse = `Task "${newTask.text}" has been added to your planner.`;
+                    botResponse = `Task "${newTask.text}" has been added to your planner with ${priority} priority, due ${deadline}.`;
                     action = renderPlanner;
                 } else {
-                    botResponse = "I can add that task for you, but I need a description, a specific deadline (like YYYY-MM-DD), and a priority (high, medium, or low).";
+                    botResponse = "I need a date to schedule that task. Please include a date like '27th September 2025' or '2025-09-27'.";
                 }
             } else if (isAddEvent) {
                 const eventNameRegex = /(?:event|for)\s*(.*?)(?: on|\s+with|$)/i;
